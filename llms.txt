@@ -1,6 +1,6 @@
 # Trove
 
-> Trove is a local file desk ("cleanup desk") for a human and their AI agents, made by Reraise (https://reraise.ai). Agents read freely and, by default, change files directly through Trove inside the folders the human marked writable; an agent task runs a Hermes agent with Hermes' own permissions; every step is logged with its origin. An optional switch (`freigabe_pflicht`, default off) makes every new task card and every MCP request wait as a blocked request until a human clicks Release in the Trove tab. Apache-2.0. Version 0.5.0, early alpha.
+> Trove is a local file desk ("cleanup desk") for a human and their AI agents, made by Reraise (https://reraise.ai). Agents read freely and, by default, change files directly through Trove inside the folders the human marked writable; an agent task runs a Hermes agent with Hermes' own permissions; every step is logged with its origin. An optional switch (`freigabe_pflicht`, default off) makes every new task card and every MCP request wait as a blocked request until a human clicks Release in the Trove tab. Apache-2.0. Version 0.5.1, early alpha.
 
 Trove runs on the user's own computer as a Hermes Desktop plugin, as a Claude plugin (MCP server + skill) and as a plain MCP server for any MCP client. Folders are registered as sources and stay where they are; Trove writes into its own data folder (`~/Trove` by default) and into folders the human marked writable.
 
@@ -24,7 +24,7 @@ Trove runs on the user's own computer as a Hermes Desktop plugin, as a Claude pl
 
 ## Maturity and limits
 
-0.5.0, early alpha. Tested on Windows and macOS; Linux installer path exists but has had less use. Receipt reading targets German and Argentine receipts; invoice numbers in column layouts can be uncertain. Optional recognition model is off by default. See "What works today" in the README and the changelog.
+0.5.1, early alpha. Tested on Windows and macOS; Linux installer path exists but has had less use. Receipt reading targets German and Argentine receipts; invoice numbers in column layouts can be uncertain. Optional recognition model is off by default. See "What works today" in the README and the changelog.
 
 ## Docs
 

@@ -5,7 +5,7 @@
 
 The smoke test copies ONLY the plugin directory (what the Hermes catalog installs) to a temp folder, imports the backend
 exactly like Hermes does (importlib, no package context) and exercises it through FastAPI's TestClient. Needs: fastapi, httpx
-(Hermes provides them), pypdfium2, pikepdf, numpy, pillow (declared in plugin/plugin.yaml).
+(Hermes provides them), pypdfium2, pikepdf, numpy, pillow (system Python; NOT declared in plugin/plugin.yaml, Hermes must not resolve them).
 """
 import os
 import shutil
@@ -48,6 +48,7 @@ def main():
     erg.append(lauf([os.path.join(REPO, "tools", "test_datenwurzel.py")], REPO))
     erg.append(lauf([os.path.join(REPO, "tools", "test_geheimnisse.py")], REPO))
     erg.append(lauf([os.path.join(REPO, "tools", "test_erkennung.py")], REPO))
+    erg.append(lauf([os.path.join(REPO, "tools", "test_ohne_pdfpakete.py")], REPO))
     shutil.rmtree(HERMES_LEER, ignore_errors=True)
     print("ALL PASSED" if all(erg) else "FAILURES: %d" % erg.count(False))
     sys.exit(0 if all(erg) else 1)

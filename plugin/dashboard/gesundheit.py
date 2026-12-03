@@ -228,7 +228,7 @@ def bericht():
         p.append(_punkt("Python for Trove", "ok", py + (" (from trove.json)" if os.environ.get("TROVE_PYTHON") else " (with pypdfium2)")))
     except RuntimeError as ex:
         py = None
-        p.append(_punkt("Python for Trove", "missing", str(ex), "Install the packages listed in plugin.yaml (pip install pypdfium2 pikepdf numpy pillow)."))
+        p.append(_punkt("Python for Trove", "missing", str(ex), "Install the PDF packages into a Python 3.10+ (Windows: py -3 -m pip install pypdfium2 pikepdf numpy pillow; macOS, from a checkout: python3 tools/installieren.py --venv), or set \"python\" in trove.json to a Python that has them."))
     try:
         exe = py or konfig.python_finden(None)
         code = "import importlib,json;r={}\nfor m in %r:\n  try: importlib.import_module(m); r[m]=1\n  except Exception: r[m]=0\nprint(json.dumps(r))" % ([m for m, _ in PAKETE + OCR],)

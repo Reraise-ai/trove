@@ -46,7 +46,7 @@ RE_MANDANT = r"[a-z0-9][a-z0-9_-]{0,40}"  # muss gleich gemeinsam.RE_MANDANT sei
 router = APIRouter()
 BLOCK = 1 << 20
 MANDANT = konfig.mandant()  # trove.json / TROVE_MANDANT
-VERSION = "0.5.0"
+VERSION = "0.5.1"
 
 
 def _jetzt():

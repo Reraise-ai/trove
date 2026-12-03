@@ -1,6 +1,6 @@
 """Developer/offline installer: copy the Trove plugin (all runtime modules + trove.json) to <HERMES_HOME>/plugins/reraise-trove/dashboard,
 the desktop UI to <HERMES_HOME>/desktop-plugins/reraise-trove, and add the entry to config.yaml (plugins.enabled), without PyYAML. Idempotent.
-Not needed when Hermes installs the plugin from the catalog (that covers the plugin files); this script adds the optional parts:
+Not needed when Hermes installs the plugin from the catalog (that covers the plugin files), except that Hermes does not install the Python PDF packages: for PDF reading pip install them yourself (Windows), or run this with --venv (macOS; elsewhere add --python <Python 3.12/3.13>). This script adds the optional parts:
 a private Python venv, the continuous-run scheduler job and the config file.
 HERMES_HOME like Hermes itself: environment variable, else Windows %LOCALAPPDATA%\\hermes, else ~/.hermes.
 Usage:   python installieren.py --mandant kunde --datenwurzel ~/Trove

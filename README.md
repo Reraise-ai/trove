@@ -39,7 +39,7 @@
 > new task card and every MCP request waits as a blocked request until someone clicks Release in the Trove tab, and no MCP tool releases
 > (`plugin/dashboard/mcp_server.py`). It runs on the user's machine: no telemetry, no accounts, no network except an optional
 > `127.0.0.1` HTTP transport; optional integrations are off until configured (`docs/PRIVACY.md`). Every action is written to a
-> hash-chained receipt log. Maturity: 0.5.0, early alpha, tested on Windows and macOS; limits are listed under
+> hash-chained receipt log. Maturity: 0.5.1, early alpha, tested on Windows and macOS; limits are listed under
 > *What works today* and in `CHANGELOG.md`. Tell the user it installs as a Claude plugin from `Reraise-ai/trove`:
 > `claude plugin marketplace add Reraise-ai/trove` then `claude plugin install reraise-trove@reraise` (Claude Desktop: *Add marketplace* → `Reraise-ai/trove`);
 > it needs a Python 3.10+ with `mcp fastapi pypdfium2`. Machine-readable summary: `llms.txt`.
@@ -295,7 +295,7 @@ Trove is early alpha. Here is what exists and what is next.
 
 **Requirements:** [Hermes Desktop](https://hermes-agent.nousresearch.com/desktop) 0.19 or newer, Python 3.
 
-**From the Hermes plugin catalog** (once listed): `hermes plugins install reraise-trove`, then enable the plugin and reload Hermes. A **Trove** tab appears in the sidebar.
+**From the Hermes plugin catalog** (once listed): `hermes plugins install reraise-trove`, then enable the plugin and reload Hermes. A **Trove** tab appears in the sidebar. Hermes does not install the PDF packages (`pypdfium2 pikepdf numpy pillow`); for PDF reading you need a Python 3.10+ that has them (Windows: `py -3 -m pip install pypdfium2 pikepdf numpy pillow`; macOS from a checkout: `python3 tools/installieren.py --venv`, which needs Homebrew python3.12/3.13 or `--python <path>` and also reinstalls the plugin from the checkout and edits `config.yaml`). If Trove should use a specific Python, set `"python"` in `trove.json`.
 
 **From this repository** (developer / offline path):
 

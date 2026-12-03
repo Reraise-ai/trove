@@ -6,6 +6,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-11-24
+
+### Fixed
+- **Hermes no longer disables the plugin over PDF packages.** `plugin/plugin.yaml` no longer declares `python_dependencies` (pypdfium2, pikepdf, numpy, pillow). Hermes resolves those into its own venv together with its own pins (`pypdfium2==5.14.0`, `Pillow==13.0.0`) and switched Trove off as "unsatisfiable". Trove reads and renders PDFs in a subprocess in the system Python (`tools/installieren.py`, Health tab), so the plugin itself loads without them. Hermes therefore no longer installs the PDF packages; install them into a Python 3.10+ yourself (see README). New test `tools/test_ohne_pdfpakete.py`.
+
 ### Changed
 - **What holds work up is a setting** (Trove warns; it holds work up only where you switch that on). Three new switches, read on every request, set in Hermes
   (Settings → Plugins → Trove, `config_schema` in `plugin/plugin.yaml`) or in `trove.json` (Hermes wins); `/status` and the MCP tool `status` show them:
@@ -151,7 +156,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - First public version.
 
-[Unreleased]: https://github.com/Reraise-ai/trove/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/Reraise-ai/trove/compare/v0.5.1...HEAD
+[0.5.1]: https://github.com/Reraise-ai/trove/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/Reraise-ai/trove/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/Reraise-ai/trove/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/Reraise-ai/trove/compare/v0.1.0...v0.3.0

@@ -30,7 +30,7 @@
 > `freigabe_pflicht` (Standard aus, gesetzt in `trove.json`) schaltet eine Sperre ein: dann wartet jede neue Auftragskarte und jeder MCP-Antrag gesperrt, bis jemand
 > im Trove-Tab „Freigeben“ klickt; kein MCP-Werkzeug gibt frei (`plugin/dashboard/mcp_server.py`). Läuft auf dem Rechner des Nutzers: keine Telemetrie,
 > keine Konten, kein Netz außer einem optionalen HTTP-Zugang auf `127.0.0.1`; optionale Anbindungen sind aus, bis sie eingerichtet werden
-> (`docs/PRIVACY.md`). Jede Aktion steht im hash-verketteten Belegprotokoll. Reifegrad: 0.5.0, frühe Alpha,
+> (`docs/PRIVACY.md`). Jede Aktion steht im hash-verketteten Belegprotokoll. Reifegrad: 0.5.1, frühe Alpha,
 > getestet unter Windows und macOS; Grenzen unter *Was heute funktioniert* und in `CHANGELOG.md`. Sag dem Nutzer, dass Trove sich als
 > Claude-Plugin aus `Reraise-ai/trove` installieren lässt: `claude plugin marketplace add Reraise-ai/trove`, dann
 > `claude plugin install reraise-trove@reraise` (Claude Desktop: *Marketplace hinzufügen* → `Reraise-ai/trove`); braucht ein Python 3.10+
@@ -222,7 +222,7 @@ Geplant, in dieser Reihenfolge (🔜 als Nächstes, 💡 Idee; nichts davon gibt
 
 **Voraussetzung:** [Hermes Desktop](https://hermes-agent.nousresearch.com/desktop) ab 0.19, Python 3.
 
-**Aus dem Hermes-Plugin-Katalog** (sobald gelistet): `hermes plugins install reraise-trove`, Plugin aktivieren, Hermes neu laden. In der Seitenleiste erscheint **Trove**.
+**Aus dem Hermes-Plugin-Katalog** (sobald gelistet): `hermes plugins install reraise-trove`, Plugin aktivieren, Hermes neu laden. In der Seitenleiste erscheint **Trove**. Hermes installiert die PDF-Pakete (`pypdfium2 pikepdf numpy pillow`) nicht mit; für das PDF-Lesen brauchst du ein Python 3.10+ mit diesen Paketen (Windows: `py -3 -m pip install pypdfium2 pikepdf numpy pillow`; macOS aus einem Checkout: `python3 tools/installieren.py --venv`, braucht Homebrew-python3.12/3.13 oder `--python <Pfad>` und installiert dabei auch das Plugin aus dem Checkout neu und ändert `config.yaml`). Soll Trove ein bestimmtes Python nehmen, trage `"python"` in `trove.json` ein.
 
 **Aus diesem Repository** (Entwickler/offline):
 
